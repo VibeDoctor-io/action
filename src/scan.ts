@@ -34,7 +34,7 @@ const MAX_GIT_LIST_OUTPUT = 256 * 1024 * 1024;
 export const TRIVY_SKIP_DIRS = ['**/node_modules/**', '**/tests/fixtures/**', '**/test/fixtures/**'];
 export const TRIVY_SEVERITIES = 'CRITICAL,HIGH,MEDIUM,LOW';
 /** Since Trivy 0.71 a Maven Central 429 fails the whole run, so it runs again offline. */
-const MAVEN_RATE_LIMITED_RE = /Maven repository returned 429/;
+const MAVEN_RATE_LIMITED_RE = /Maven repositor(?:y|ies) returned 429/;
 const NPM_LOCKFILES = ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'npm-shrinkwrap.json', 'bun.lock'];
 
 const text = (value: unknown) => (typeof value === 'string' ? value : '');

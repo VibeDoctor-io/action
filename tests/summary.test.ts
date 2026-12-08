@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SecretFinding, TrivyReport, VulnerabilityFinding } from '../src/scan.js';
+import { TOOLS } from '../src/tools.js';
 import { cell, MAX_LISTED_FILES, MAX_SUMMARY_ROWS, NO_LOCKFILE_NOTE, scanSummary, sortVulnerabilities, type ToolOutcome } from '../src/summary.js';
 
 const secret = (n: number): SecretFinding => ({ rule: 'generic-api-key', description: 'Generic API Key', file: `src/f${n}.ts`, line: n });
@@ -16,7 +17,7 @@ describe('scanSummary', () => {
     expect(md).toContain('## VibeDoctor scan');
     expect(md).toContain('Gitleaks 8.30.1 found 1 secret. Their values are hidden.');
     expect(md).toContain('| generic-api-key | src/f12.ts | 12 |');
-    expect(md).toContain('Trivy 0.74.0 found 4: 1 critical, 2 high, 1 low.');
+    expect(md).toContain(`Trivy ${TOOLS.trivy.version} found 4: 1 critical, 2 high, 1 low.`);
     const rows = md.split('\n').filter((l) => l.startsWith('| ') && l.includes('CVE-'));
     expect(rows.map((r) => r.split(' | ')[4])).toEqual(['CVE-1', 'CVE-4', 'CVE-2', 'CVE-3']);
   });
@@ -37,11 +38,11 @@ describe('scanSummary', () => {
   });
 
   it('names the dependency files Trivy read when it found nothing, so a clean result is never a guess', () => {
-    expect(scanSummary(secrets([]), trivy([]))).toContain('Trivy 0.74.0 found no vulnerable dependencies in package-lock.json.');
+    expect(scanSummary(secrets([]), trivy([]))).toContain(`Trivy ${TOOLS.trivy.version} found no vulnerable dependencies in package-lock.json.`);
     expect(scanSummary(secrets([]), trivy([], ['go.sum', 'web/package-lock.json']))).toContain('found no vulnerable dependencies in go.sum and web/package-lock.json.');
     const many = Array.from({ length: MAX_LISTED_FILES + 2 }, (_, i) => `m${i}/go.sum`);
     expect(scanSummary(secrets([]), trivy([], many))).toContain('in m0/go.sum, m1/go.sum, m2/go.sum, m3/go.sum, m4/go.sum and 2 more.');
-    expect(scanSummary(secrets([]), trivy([], []))).toContain('Trivy 0.74.0 found no dependency files to check.');
+    expect(scanSummary(secrets([]), trivy([], []))).toContain(`Trivy ${TOOLS.trivy.version} found no dependency files to check.`);
   });
 
   it(`shows the first ${MAX_SUMMARY_ROWS} rows and says how many there were`, () => {

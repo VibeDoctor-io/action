@@ -61,7 +61,7 @@ describe('installRelease', () => {
 
 describe('pinned releases', () => {
   it("pins the server's versions with a full SHA-256 for each Linux build", () => {
-    expect([TOOLS.gitleaks.version, TOOLS.trivy.version]).toEqual(['8.30.1', '0.74.0']);
+    expect([TOOLS.gitleaks.version, TOOLS.trivy.version]).toEqual(['8.30.1', '0.77.0']);
     for (const { version, base, assets } of Object.values(TOOLS)) {
       expect(base).toMatch(new RegExp(`^https://github\\.com/[^/]+/[^/]+/releases/download/v${version.replace(/\./g, '\\.')}/$`));
       for (const asset of Object.values(assets)) {

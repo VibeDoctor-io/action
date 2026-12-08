@@ -124,7 +124,7 @@ describe('sendScan', () => {
     version: 1,
     commit: payload.commit,
     gitleaks: { version: '8.30.1', status: 'completed', total: 0, ignoreFile: false, findings: [] },
-    trivy: { version: '0.74.0', status: 'failed', error: 'x509' },
+    trivy: { version: '0.77.0', status: 'failed', error: 'x509' },
   };
 
   it('posts the scan results with the OIDC token to the scan route', async () => {

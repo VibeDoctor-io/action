@@ -131,6 +131,10 @@ describe('running the tools', () => {
   it('reruns Trivy without Maven lookups when Maven Central rate-limits it, as the server does', async () => {
     await runTrivy(fakeTool('trivy', '--output', '{"Results":[]}', 'Maven repository returned 429'), ws, dir);
     expect(args('trivy')[1]).toContain('--offline-scan');
+    fs.rmSync(path.join(dir, 'trivy.failed'), { force: true });
+    fs.rmSync(path.join(dir, 'trivy.args'), { force: true });
+    await runTrivy(fakeTool('trivy', '--output', '{"Results":[]}', 'Maven repositories returned 429 Too Many Requests for:'), ws, dir);
+    expect(args('trivy')[1]).toContain('--offline-scan');
     const other = fakeTool('trivy', '--output', '{}', 'database download failed');
     fs.rmSync(path.join(dir, 'trivy.failed'), { force: true });
     await expect(runTrivy(other, ws, dir)).rejects.toThrow('database download failed');
